@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quality_check_tree" model="ir.ui.view">
+        <field name="name">quality.check.tree</field>
+        <field name="model">quality.check</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'pass'" decoration-danger="state == 'fail'"
+                  decoration-muted="state == 'pending'">
+                <field name="name"/>
+                <field name="production_id"/>
+                <field name="checkpoint_id"/>
+                <field name="state" widget="badge"/>
+                <field name="inspector_id"/>
+                <field name="check_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_quality_check_search" model="ir.ui.view">
+        <field name="name">quality.check.search</field>
+        <field name="model">quality.check</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="production_id"/>
+                <field name="checkpoint_id"/>
+                <filter string="Pending" name="filter_pending" domain="[('state','=','pending')]"/>
+                <filter string="Failed" name="filter_failed" domain="[('state','=','fail')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Result" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Manufacturing Order" name="group_mo" context="{'group_by':'production_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_quality_check" model="ir.actions.act_window">
+        <field name="name">Quality Checks</field>
+        <field name="res_model">quality.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+    </record>
+
+    <record id="action_quality_check_failed" model="ir.actions.act_window">
+        <field name="name">Failed Quality Checks</field>
+        <field name="res_model">quality.check</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'fail')]</field>
+    </record>
+</odoo>

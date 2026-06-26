@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_quality_root"
+              name="Quality"
+              parent="mrp.menu_mrp_root"
+              sequence="40"/>
+
+    <menuitem id="menu_quality_check"
+              name="Quality Checks"
+              parent="menu_quality_root"
+              action="action_quality_check"
+              sequence="10"/>
+
+    <menuitem id="menu_quality_check_failed"
+              name="Failed Checks"
+              parent="menu_quality_root"
+              action="action_quality_check_failed"
+              sequence="20"/>
+
+    <menuitem id="menu_quality_checkpoint"
+              name="Checkpoints"
+              parent="menu_quality_root"
+              action="action_quality_checkpoint"
+              sequence="30"/>
+</odoo>
